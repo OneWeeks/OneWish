@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OneWish — Personal Portfolio</title>
+  <meta name="description" content="Nengah Syaiful Bahri — independent digital designer and creative developer from Indonesia. UI/UX, web design, and creative direction.">
+
+  <!-- Aktifkan state awal animasi (hanya jika JS jalan & user tidak memilih reduced motion) -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.dataset.nav = (innerWidth >= 1024 && scrollY < 20) ? "side" : "top";
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      d.classList.add("js");
+      var nav = false;
+      try { nav = !!sessionStorage.getItem("ow-nav"); } catch (e) {}
+      if (nav) d.classList.add("transitioning"); else d.classList.add("loading"); // loading screen hanya saat website baru dibuka
+      // Fallback: kalau Motion gagal dimuat (offline / CDN diblokir), tampilkan semua konten
+      setTimeout(function () { if (!window.__owReady) d.classList.remove("js", "transitioning", "loading"); }, 4000);
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="assets/styles.css" rel="stylesheet">
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+
+  <!-- Loading screen -->
+  <div id="preloader" role="status">
+    <span class="sr-only">Loading</span>
+    <div id="pl-content" aria-hidden="true">
+      <div id="pl-count"><span id="pl-num">1</span><span class="pct">%</span></div>
+      <div id="pl-track"><div id="pl-bar"></div></div>
+    </div>
+    <div id="pl-welcome" aria-hidden="true">WELCOME</div>
+  </div>
+
+  <div id="progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true">View</div>
+
+  <!-- Curtain untuk transisi antar halaman -->
+  <div id="curtain" aria-hidden="true">
+    <span id="curtain-mark" class="font-headline text-headline-lg-mobile md:text-headline-lg tracking-tight">OneWish</span>
+  </div>
+
+  <!-- DESKTOP NAV: sidebar di atas halaman → pill glass di tengah atas saat scroll -->
+  <nav id="site-nav" aria-label="Primary">
+    <a href="#home" class="nav-brand">OneWish</a>
+    <div class="nav-links">
+      <a href="#home" aria-current="true" class="nav-link nav-link-underline">Home</a>
+      <a href="#about" class="nav-link nav-link-underline">About</a>
+      <a href="#work" class="nav-link nav-link-underline">Work</a>
+      <a href="#services" class="nav-link nav-link-underline">Services</a>
+      <a href="#contact" class="nav-link nav-link-underline">Contact</a>
+    </div>
+    <a href="#contact" class="nav-cta">Let's Talk</a>
+  </nav>
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- MOBILE HEADER (glass) -->
+    <header class="md:hidden sticky top-0 z-40 bg-surface/70 backdrop-blur-xl border-b border-white/10">
+      <div class="px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#home" class="font-headline text-title-md text-on-surface tracking-tight">OneWish</a>
+        <button id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer"
+                class="inline-flex items-center justify-center w-10 h-10 text-on-surface hover:text-accent-hover transition-colors duration-state-change">
+          <span id="mobile-menu-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden class="bg-surface/90 border-t border-outline px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+        <a href="#home" class="mobile-nav-link font-headline text-headline-sm text-on-surface">Home</a>
+        <a href="#about" class="mobile-nav-link font-headline text-headline-sm text-on-surface-variant">About</a>
+        <a href="#work" class="mobile-nav-link font-headline text-headline-sm text-on-surface-variant">Work</a>
+        <a href="#services" class="mobile-nav-link font-headline text-headline-sm text-on-surface-variant">Services</a>
+        <a href="#contact" class="mobile-nav-link font-headline text-headline-sm text-on-surface">Contact</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO -->
+      <section id="home" class="scroll-mt-20 border-b border-outline lg:pl-52 lg:min-h-screen lg:flex lg:items-center">
+        <div class="w-full max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl md:py-section-lg flex flex-col gap-gutter-lg md:gap-section-sm">
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md" data-fade data-hero data-delay="0.1">
+            <span class="text-label-sm text-muted uppercase">
+              <span class="md:hidden">Independent Digital Designer · Indonesia</span>
+              <span class="hidden md:inline">Independent Digital Designer &amp; Creative Developer — Indonesia</span>
+            </span>
+            <span class="hidden md:inline text-label-sm text-muted uppercase">UI/UX · Web · Direction</span>
+          </div>
+
+          <h1 data-split data-hero data-delay="0.15"
+              class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase text-balance">DESIGNING DIGITAL EXPERIENCES THAT MAKE AN IMPACT.</h1>
+
+          <!-- Gambar hero (mobile) -->
+          <div data-clip data-hero data-delay="0.5" class="md:hidden overflow-hidden bg-surface-container aspect-square w-full">
+            <img src="assets/foto.jpg" alt="Foto Nengah Syaiful Bahri" class="w-full h-full object-cover object-[50%_35%]">
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-end md:pt-gutter-md">
+            <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg md:gap-gutter-xl">
+              <p data-fade data-hero data-delay="0.7" class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">Hello, I'm Nengah Syaiful Bahri. I create thoughtful digital experiences through design, technology, and creativity. I turn ideas into meaningful digital products.</p>
+
+              <div data-fade data-hero data-delay="0.85" class="flex flex-wrap items-center gap-gutter-lg md:gap-gutter-xl pt-gutter-sm md:pt-0">
+                <a href="#work" data-magnetic class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg md:px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg">Explore My Work</span>
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true"><span data-arrow-down class="block">arrow_downward</span></span>
+                </a>
+                <a href="#contact" class="nav-link-underline font-label text-label-lg text-on-surface hover:text-accent-hover transition-colors duration-state-change">Let's Talk</a>
+              </div>
+            </div>
+
+            <!-- Gambar hero (desktop) + indikator scroll -->
+            <div class="hidden md:flex col-span-12 lg:col-span-5 items-end justify-between lg:justify-end gap-gutter-xl">
+              <div data-clip data-hero data-float data-delay="0.6" class="w-40 h-40 overflow-hidden bg-surface-container shrink-0">
+                <img src="assets/foto.jpg" alt="Foto Nengah Syaiful Bahri" class="w-full h-full object-cover object-[50%_35%]">
+              </div>
+              <a href="#about" class="inline-flex items-center gap-gutter-xs text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">
+                <span>Scroll</span>
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true"><span data-bob class="block">south</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- MARQUEE -->
+      <section aria-hidden="true" class="border-b border-outline overflow-hidden py-gutter-lg md:py-gutter-xl">
+        <div id="marquee" class="flex w-max whitespace-nowrap">
+          <div class="flex items-center shrink-0"><span class="font-display text-headline-lg-mobile md:text-display-lg text-on-surface px-gutter-lg md:px-gutter-xl">UI/UX Design</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span><span class="font-display text-headline-lg-mobile md:text-display-lg text-outline-stroke px-gutter-lg md:px-gutter-xl">Web Design</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span><span class="font-display text-headline-lg-mobile md:text-display-lg text-on-surface px-gutter-lg md:px-gutter-xl">Web Development</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span><span class="font-display text-headline-lg-mobile md:text-display-lg text-outline-stroke px-gutter-lg md:px-gutter-xl">Creative Direction</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span></div>
+          <div class="flex items-center shrink-0"><span class="font-display text-headline-lg-mobile md:text-display-lg text-on-surface px-gutter-lg md:px-gutter-xl">UI/UX Design</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span><span class="font-display text-headline-lg-mobile md:text-display-lg text-outline-stroke px-gutter-lg md:px-gutter-xl">Web Design</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span><span class="font-display text-headline-lg-mobile md:text-display-lg text-on-surface px-gutter-lg md:px-gutter-xl">Web Development</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span><span class="font-display text-headline-lg-mobile md:text-display-lg text-outline-stroke px-gutter-lg md:px-gutter-xl">Creative Direction</span><span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span></div>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section id="about" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl md:gap-section-sm">
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-fade class="text-label-sm text-muted uppercase">01 / ABOUT</span>
+            <h2 data-split class="font-display text-display-lg-mobile md:text-display-lg text-on-surface max-w-4xl text-balance">A little about the mind behind the pixels.</h2>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
+              <div data-clip class="overflow-hidden bg-surface-container aspect-[3/4]">
+                <img src="assets/foto.jpg" alt="Portrait of Nengah Syaiful Bahri, Independent Digital Designer" loading="lazy" class="w-full h-full object-cover object-[50%_30%]">
+              </div>
+              <span class="text-label-sm text-muted uppercase">
+                <span class="md:hidden">Nengah Syaiful Bahri — Indonesia</span>
+                <span class="hidden md:inline">Nengah Syaiful Bahri — &amp; Bali, Indonesia</span>
+              </span>
+            </div>
+
+            <div class="col-span-12 lg:col-span-7 lg:pl-gutter-xl flex flex-col justify-between gap-gutter-xl">
+              <div data-stagger class="flex flex-col gap-gutter-md md:gap-gutter-lg max-w-prose">
+                <p class="font-body text-body-md md:text-body-lg text-on-surface text-pretty">I'm a creative individual passionate about building digital experiences that combine aesthetics, functionality, and meaningful interaction.</p>
+                <p class="font-body text-body-sm md:text-body-md text-on-surface-variant text-pretty">I believe great design is not simply about how things look, but how they work, feel, and connect with people.<span class="hidden md:inline"> My work bridges editorial typography, systematic interface architecture, and front-end craft.</span></p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-gutter-md md:gap-gutter-lg pt-gutter-lg md:pt-gutter-xl border-t border-outline">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-sm text-muted uppercase">Name</span>
+                  <span class="font-body text-body-sm md:text-body-md text-on-surface">Nengah Syaiful Bahri</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-sm text-muted uppercase">Location</span>
+                  <span class="font-body text-body-sm md:text-body-md text-on-surface">Indonesia</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-sm text-muted uppercase">Focus</span>
+                  <span class="font-body text-body-sm md:text-body-md text-on-surface">
+                    <span class="md:hidden">UI/UX &amp; Web</span>
+                    <span class="hidden md:inline">Web Design, UI/UX Design, Creative Development</span>
+                  </span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="text-label-sm text-muted uppercase">Experience</span>
+                  <span class="font-body text-body-sm md:text-body-md text-on-surface tabular-nums">6+ Years</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELECTED WORK -->
+      <section id="work" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl md:gap-section-sm">
+
+          <div class="grid grid-cols-12 gap-gutter-lg items-end">
+            <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-sm">
+              <span data-fade class="text-label-sm text-muted uppercase">02 / SELECTED WORK</span>
+              <h2 data-split class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">Selected Projects.</h2>
+            </div>
+            <div class="col-span-12 lg:col-span-5">
+              <p data-fade class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">A collection of digital experiences, creative explorations, and projects built with purpose.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-x-gutter-xl gap-y-gutter-xl md:gap-y-section-sm items-start">
+
+            <!-- LaporWarga -->
+            <div class="col-span-12 lg:col-span-7">
+              <a href="case-study.html?p=laporwarga" class="group block bg-surface pb-gutter-md">
+                <div data-clip class="overflow-hidden bg-surface-container mb-gutter-md md:mb-gutter-lg aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrChn396GL2x4-fpIpd04L1KZBDKRWr2DyFBPjcmAY5drJWjCetdS2Iq__mscif1fNZ0w-KVKrA5Q-5_RuPYPKrrEvGmKSpzmyeFPs56FcZjzQSNjZI26KZAL95Db0latVfTfMbMocAy3aSaF19NjGWwlGfPGuxdB7liE5LFVw_-8x2VTNp5_Q5QKA-fjHWCTF7qpgdUa76fnGg8PCVtPhD2KeuvqWmHaK9N1g3dHjVGrKz3cEX4OrYtwX0bMg" alt="LaporWarga modern web dashboard mockup" loading="lazy" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+                <div data-fade class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-x-gutter-md">
+                      <span class="text-label-sm text-muted uppercase">Website Design &amp; Development</span>
+                      <span class="text-label-sm text-muted tabular-nums">2026</span>
+                    </div>
+                    <h3 class="font-headline text-headline-sm md:text-headline-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">LaporWarga</h3>
+                    <p class="font-body text-body-sm md:text-body-md text-on-surface-variant max-w-prose">A digital platform designed to help communities report and monitor environmental issues.</p>
+                  </div>
+                  <span class="text-on-surface-variant group-hover:text-accent-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-title-md">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <!-- OneWeeks -->
+            <div class="col-span-12 lg:col-span-5 lg:mt-16">
+              <a href="case-study.html?p=oneweeks" class="group block bg-surface pb-gutter-md">
+                <div data-clip class="overflow-hidden bg-surface-container mb-gutter-md md:mb-gutter-lg aspect-[3/4]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrClMJU3z5hjzWkmZFtHeit5AVrJSxjWBqb02qZ9LNDc6g8yuDZ6AJR8TR1cxyInWIcfiwEbFzpjJBvEfiClZWXmdINSHcc2x0z5L1buLnci3UqoVH-XAaJQdCAf3V4vBjhY6Amgy_f9-KBWwpW4eFKRtoCtY7wt9s8LcvI5Iv8Sa09ZosShwn0J_hJE86I2rRQlBnrNB_2Y0ZJ5puh35PN7dgEy5xrHoyDkUT7ytOd-5WrJluz49jafOQ" alt="OneWeeks minimalist visual identity and website presentation" loading="lazy" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+                <div data-fade class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-x-gutter-md">
+                      <span class="text-label-sm text-muted uppercase">Branding &amp; UI/UX Design</span>
+                      <span class="text-label-sm text-muted tabular-nums">2025</span>
+                    </div>
+                    <h3 class="font-headline text-headline-sm md:text-headline-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">OneWeeks</h3>
+                    <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">A creative photography and digital identity project.</p>
+                  </div>
+                  <span class="text-on-surface-variant group-hover:text-accent-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-title-md">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <!-- SpeakUp -->
+            <div class="col-span-12 lg:col-span-5">
+              <a href="case-study.html?p=speakup" class="group block bg-surface pb-gutter-md">
+                <div data-clip class="overflow-hidden bg-surface-container mb-gutter-md md:mb-gutter-lg aspect-[4/3]">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDNa2EWJzO9nQy0GyGQkCvIRmyFEMvW-3OpL1v62crBcU0hEBKkHQMZxPkOUA38np0DK3-9cTEVfBYiNCJu48B4mesh3mWBNifrRzAKHUUyz6flIs2-t-If6puVKaHQyXxVQS4hn8zgYpydYYB9CItpi-G1Q9ClU21qCEW0iI_SXUksoWgIr_m_0TrashxgKCaaKy6cZ2jfLEzHP2xWlkI-c1flOAMmKqtsRnDVOl-qB_y5c4furINxg" alt="SpeakUp modern application interface mockups" loading="lazy" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+                <div data-fade class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-x-gutter-md">
+                      <span class="text-label-sm text-muted uppercase">Product Design &amp; UI/UX</span>
+                      <span class="text-label-sm text-muted tabular-nums">2025</span>
+                    </div>
+                    <h3 class="font-headline text-headline-sm md:text-headline-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">SpeakUp</h3>
+                    <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">A digital learning platform designed to help people improve their public speaking skills.</p>
+                  </div>
+                  <span class="text-on-surface-variant group-hover:text-accent-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-title-md">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+
+            <!-- UBBalitrans -->
+            <div class="col-span-12 lg:col-span-7 lg:mt-12">
+              <a href="case-study.html?p=ubbalitrans" class="group block bg-surface pb-gutter-md">
+                <div data-clip class="overflow-hidden bg-surface-container mb-gutter-md md:mb-gutter-lg aspect-video">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3J75vNjMoXvsw3McHQwKgnduQriA8gH-fVj_JS1euPH_51jeueVWAKDXbU10DcB5Unkkx5MgX1pkpX3XYyG2O6N0eI3FCmEIdO2qCWh1EM5SCS504o-n6CNDTOdAOgoaWoQ0LvE5mmlr1EBS0X3HqjOCrvwd_wYMcuKWvyCAlMT1gfNQvFCcM89VkrrhJZACuK6X1BWypfNKsFG-IZmOT1Zqi4IyGPKaMHPrVuXPo0xZHjsMeUf5cnbV7mTc" alt="UBBalitrans premium travel website mockup" loading="lazy" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+                </div>
+                <div data-fade class="flex items-start justify-between gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-x-gutter-md">
+                      <span class="text-label-sm text-muted uppercase">Website Design</span>
+                      <span class="text-label-sm text-muted tabular-nums">2024</span>
+                    </div>
+                    <h3 class="font-headline text-headline-sm md:text-headline-md text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">UBBalitrans</h3>
+                    <p class="font-body text-body-sm md:text-body-md text-on-surface-variant max-w-prose">A modern digital presence for a Bali-based transportation service.</p>
+                  </div>
+                  <span class="text-on-surface-variant group-hover:text-accent-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change shrink-0" aria-hidden="true">
+                    <span class="material-symbols-outlined text-title-md">arrow_outward</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl md:gap-section-sm">
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-fade class="text-label-sm text-muted uppercase">03 / WHAT I DO</span>
+            <h2 data-split class="font-display text-display-lg-mobile md:text-display-lg text-on-surface max-w-3xl text-balance">Turning ideas into digital experiences.</h2>
+          </div>
+
+          <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-gutter-xl border-b border-outline lg:border-b-0">
+            <article class="group border-t border-outline hover:border-accent-hover transition-colors duration-state-change py-gutter-lg lg:pb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-muted group-hover:text-accent-hover transition-colors duration-state-change tabular-nums">01</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">UI/UX DESIGN</h3>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">User-centered interfaces, wireframes, prototypes, and thoughtful digital experiences.</p>
+            </article>
+            <article class="group border-t border-outline hover:border-accent-hover transition-colors duration-state-change py-gutter-lg lg:pb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-muted group-hover:text-accent-hover transition-colors duration-state-change tabular-nums">02</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">WEB DESIGN</h3>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Modern, responsive, and visually engaging website experiences.</p>
+            </article>
+            <article class="group border-t border-outline hover:border-accent-hover transition-colors duration-state-change py-gutter-lg lg:pb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-muted group-hover:text-accent-hover transition-colors duration-state-change tabular-nums">03</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">WEB DEVELOPMENT</h3>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Transforming designs into functional, responsive, and optimized websites.</p>
+            </article>
+            <article class="group border-t border-outline hover:border-accent-hover transition-colors duration-state-change py-gutter-lg lg:pb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-muted group-hover:text-accent-hover transition-colors duration-state-change tabular-nums">04</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">CREATIVE DIRECTION</h3>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Visual identity, digital concepts, and creative solutions for brands.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROCESS -->
+      <section id="process" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl md:gap-section-sm">
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-fade class="text-label-sm text-muted uppercase">04 / MY PROCESS</span>
+            <h2 data-split class="font-display text-display-lg-mobile md:text-display-lg text-on-surface max-w-3xl text-balance">From an idea to something meaningful.</h2>
+          </div>
+
+          <div data-stagger class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-gutter-xl">
+            <div class="group border-l md:border-l-0 md:border-t border-outline md:hover:border-accent-hover transition-colors duration-state-change pl-gutter-lg md:pl-0 pb-gutter-lg md:pb-0 md:pt-gutter-lg md:mb-gutter-xl lg:mb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-on-surface group-hover:text-accent-hover transition-colors duration-state-change uppercase tabular-nums">01 — DISCOVER</span>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Understanding the problem, goals, audience, and project requirements.</p>
+            </div>
+            <div class="group border-l md:border-l-0 md:border-t border-outline md:hover:border-accent-hover transition-colors duration-state-change pl-gutter-lg md:pl-0 pb-gutter-lg md:pb-0 md:pt-gutter-lg md:mb-gutter-xl lg:mb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-on-surface group-hover:text-accent-hover transition-colors duration-state-change uppercase tabular-nums">02 — STRATEGIZE</span>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Building the concept, structure, and creative direction.</p>
+            </div>
+            <div class="group border-l md:border-l-0 md:border-t border-outline md:hover:border-accent-hover transition-colors duration-state-change pl-gutter-lg md:pl-0 pb-gutter-lg md:pb-0 md:pt-gutter-lg md:mb-gutter-xl lg:mb-0 flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-on-surface group-hover:text-accent-hover transition-colors duration-state-change uppercase tabular-nums">03 — DESIGN &amp; BUILD</span>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Turning concepts into functional and visually engaging digital experiences.</p>
+            </div>
+            <div class="group border-l md:border-l-0 md:border-t border-outline md:hover:border-accent-hover transition-colors duration-state-change pl-gutter-lg md:pl-0 md:pt-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-md">
+              <span class="text-label-sm text-on-surface group-hover:text-accent-hover transition-colors duration-state-change uppercase tabular-nums">04 — DELIVER &amp; REFINE</span>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant">Testing, refining, and delivering the final experience.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-lg md:gap-gutter-xl">
+
+          <span data-fade class="text-label-sm text-muted uppercase">05 / CONTACT</span>
+
+          <h2 data-split class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase max-w-5xl text-balance">HAVE AN IDEA? LET'S MAKE IT HAPPEN.</h2>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-end md:pt-gutter-md">
+            <div class="col-span-12 lg:col-span-6 flex flex-col gap-gutter-lg">
+              <p data-fade class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">Have a project in mind or simply want to connect? I'd love to hear about it.</p>
+              <div class="flex flex-col md:flex-row md:flex-wrap md:items-center gap-gutter-md pt-gutter-sm md:pt-0">
+                <a href="mailto:hello@onewish.studio" data-magnetic class="inline-flex items-center justify-center px-gutter-lg md:px-gutter-xl py-gutter-md rounded-full bg-primary text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change ease-state-change">
+                  <span class="font-label text-label-lg">Let's Talk</span>
+                </a>
+                <a href="mailto:hello@onewish.studio" class="font-headline text-title-md md:text-headline-sm text-on-surface text-center md:text-left hover:text-accent-hover transition-colors duration-state-change">hello@onewish.studio</a>
+              </div>
+            </div>
+
+            <div class="col-span-12 lg:col-span-6 flex items-center justify-between lg:justify-end gap-gutter-xl pt-gutter-md lg:pt-0 border-t border-outline lg:border-t-0">
+              <a href="#contact" class="nav-link-underline text-label-sm text-on-surface-variant hover:text-on-surface uppercase">Instagram</a>
+              <a href="#contact" class="nav-link-underline text-label-sm text-on-surface-variant hover:text-on-surface uppercase">LinkedIn</a>
+              <a href="#contact" class="nav-link-underline text-label-sm text-on-surface-variant hover:text-on-surface uppercase">Dribbble</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl pb-gutter-xl border-b border-outline">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-headline text-title-md md:text-headline-sm text-on-surface">OneWish</span>
+            <p class="font-body text-body-sm text-muted max-w-prose">Independent digital design and creative development studio crafting purposeful experiences from Indonesia.</p>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap gap-gutter-md md:gap-gutter-lg items-start">
+            <a href="#home" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Home</a>
+            <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+            <a href="#work" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Work</a>
+            <a href="#services" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Services</a>
+            <a href="#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+          </div>
+          <div class="md:col-span-3 flex md:justify-end gap-gutter-lg items-start">
+            <a href="#contact" class="text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">Instagram</a>
+            <a href="#contact" class="text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">LinkedIn</a>
+            <a href="#contact" class="text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">Dribbble</a>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="text-body-sm text-muted">© 2026 OneWish. Designed with intention.</span>
+          <a href="#home" class="inline-flex items-center gap-gutter-sm text-label-sm text-on-surface-variant hover:text-accent-hover uppercase transition-colors duration-state-change">
+            <span>Back to Top</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">north</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script type="module">
+    import { init } from "./assets/main.js";
+    init();
+  </script>
+</body>
+</html>

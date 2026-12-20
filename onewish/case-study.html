@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case Study — OneWish</title>
+  <meta name="description" content="OneWish case study.">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      d.classList.add("js");
+      try { if (sessionStorage.getItem("ow-nav")) d.classList.add("transitioning"); } catch (e) {}
+      setTimeout(function () { if (!window.__owReady) d.classList.remove("js", "transitioning"); }, 4000);
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link href="assets/styles.css" rel="stylesheet">
+</head>
+
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-accent selection:text-on-accent">
+
+  <div id="progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true">View</div>
+
+  <div id="curtain" aria-hidden="true">
+    <span id="curtain-mark" class="font-headline text-headline-lg-mobile md:text-headline-lg tracking-tight">OneWish</span>
+  </div>
+
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-40 bg-surface/70 backdrop-blur-xl border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl h-16 md:h-20 flex items-center justify-between gap-gutter-md md:gap-gutter-lg">
+        <a href="index.html#work" class="inline-flex items-center gap-gutter-sm text-label-sm text-on-surface-variant hover:text-on-surface uppercase transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">west</span>
+          <span>Back to Work</span>
+        </a>
+
+        <a href="index.html#home" class="font-headline text-title-md md:text-headline-sm text-on-surface tracking-tight">OneWish</a>
+
+        <a id="live-link" href="#next-project" class="nav-link-underline inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface hover:text-accent-hover transition-colors duration-state-change">
+          <span>Live Site</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_outward</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Diisi oleh JS dari assets/projects.js -->
+    <main id="case-main" class="flex-1"></main>
+
+    <footer class="bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl pb-gutter-xl border-b border-outline">
+          <div class="md:col-span-5 flex flex-col gap-gutter-sm">
+            <span class="font-headline text-title-md md:text-headline-sm text-on-surface">OneWish</span>
+            <p class="font-body text-body-sm text-muted max-w-prose">Independent digital design and creative development studio crafting purposeful experiences from Indonesia.</p>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap gap-gutter-md md:gap-gutter-lg items-start">
+            <a href="index.html#home" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Home</a>
+            <a href="index.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">About</a>
+            <a href="index.html#work" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Work</a>
+            <a href="index.html#services" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Services</a>
+            <a href="index.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">Contact</a>
+          </div>
+          <div class="md:col-span-3 flex md:justify-end gap-gutter-lg items-start">
+            <a href="index.html#contact" class="text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">Instagram</a>
+            <a href="index.html#contact" class="text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">LinkedIn</a>
+            <a href="index.html#contact" class="text-label-sm text-muted hover:text-on-surface uppercase transition-colors duration-state-change">Dribbble</a>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="text-body-sm text-muted">© 2026 OneWish. Designed with intention.</span>
+          <a href="#top" class="inline-flex items-center gap-gutter-sm text-label-sm text-on-surface-variant hover:text-accent-hover uppercase transition-colors duration-state-change">
+            <span>Back to Top</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">north</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module">
+    import { PROJECTS } from "./assets/projects.js";
+    import { init } from "./assets/main.js";
+
+    const esc = (s = "") =>
+      String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    const slug = new URLSearchParams(location.search).get("p");
+    const i = Math.max(0, PROJECTS.findIndex((p) => p.slug === slug));
+    const p = PROJECTS[i];
+    const next = PROJECTS[(i + 1) % PROJECTS.length];
+
+    document.title = `${p.title} — Case Study · OneWish`;
+    document.querySelector('meta[name="description"]').content = p.summary || "";
+
+    // Tombol "Live Site"
+    const live = document.getElementById("live-link");
+    if (p.liveUrl) { live.href = p.liveUrl; live.target = "_blank"; live.rel = "noopener"; }
+
+    // Meta project (hanya tampilkan yang ada isinya)
+    const meta = [
+      ["Client", p.client],
+      ["Discipline", p.category],
+      ["Year", p.year, "tabular-nums"],
+      ["Deliverables", p.deliverables],
+    ].filter(([, v]) => v);
+
+    const overview = p.overview ? `
+      <section class="border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-sm">
+            <span data-fade class="text-label-sm text-muted uppercase">02 / OVERVIEW</span>
+            <h2 data-split class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance">${esc(p.overview.heading)}</h2>
+          </div>
+          <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-xl">
+            <div data-stagger class="flex flex-col gap-gutter-md md:gap-gutter-lg max-w-prose">
+              <p class="font-body text-body-md md:text-body-lg text-on-surface text-pretty">${esc(p.overview.lead)}</p>
+              <p class="font-body text-body-sm md:text-body-md text-on-surface-variant text-pretty">${esc(p.overview.body)}</p>
+            </div>
+            ${p.metrics ? `
+            <div class="grid grid-cols-3 gap-gutter-md md:gap-gutter-xl pt-gutter-lg md:pt-gutter-xl border-t border-outline">
+              ${p.metrics.map((m) => `
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-count="${m.value}" data-suffix="${esc(m.suffix)}" data-decimals="${m.decimals}" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface tabular-nums">${m.value}${esc(m.suffix)}</span>
+                  <span class="text-label-sm text-muted uppercase">${esc(m.label)}</span>
+                </div>`).join("")}
+            </div>` : ""}
+          </div>
+        </div>
+      </section>` : "";
+
+    const g = p.gallery;
+    const gallery = g ? `
+      <section class="border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl md:gap-section-sm">
+          <div class="flex flex-col gap-gutter-md">
+            <div data-clip class="overflow-hidden bg-surface-container aspect-video w-full">
+              <img src="${g.flowImage}" alt="${esc(g.flowAlt)}" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <span class="text-label-sm text-muted uppercase">${esc(g.flowLabel)}</span>
+              <span class="font-body text-body-sm text-on-surface-variant">${esc(g.flowCaption)}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-gutter-xl items-center md:pt-gutter-lg">
+            <div data-clip class="col-span-12 lg:col-span-7 overflow-hidden bg-surface-container aspect-video">
+              <img src="${g.systemImage}" alt="${esc(g.systemAlt)}" loading="lazy" class="w-full h-full object-cover">
+            </div>
+            <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-md">
+              <span class="text-label-sm text-muted uppercase">${esc(g.systemLabel)}</span>
+              <h3 data-split class="font-headline text-headline-sm md:text-headline-md text-on-surface text-balance">${esc(g.systemHeading)}</h3>
+              <p data-fade class="font-body text-body-md text-on-surface-variant text-pretty">${esc(g.systemBody)}</p>
+            </div>
+          </div>
+        </div>
+      </section>` : "";
+
+    document.getElementById("case-main").innerHTML = `
+      <section id="top" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-gutter-xl md:py-section-lg flex flex-col gap-gutter-xl md:gap-section-sm">
+          <div class="flex flex-col gap-gutter-lg">
+            <span data-fade data-hero data-delay="0.1" class="text-label-sm text-muted uppercase">01 / CASE STUDY</span>
+            <h1 data-split data-hero data-delay="0.15" class="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase text-balance">${esc(p.title)}</h1>
+            <p data-fade data-hero data-delay="0.5" class="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">${esc(p.summary)}</p>
+          </div>
+
+          <div data-fade data-hero data-delay="0.65" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-lg md:gap-gutter-xl pt-gutter-lg border-t border-outline">
+            ${meta.map(([k, v, cls = ""]) => `
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="text-label-sm text-muted uppercase">${k}</span>
+                <span class="font-body text-body-sm md:text-body-md text-on-surface ${cls}">${esc(v)}</span>
+              </div>`).join("")}
+          </div>
+
+          <div data-clip data-hero data-delay="0.8" class="overflow-hidden bg-surface-container aspect-video w-full">
+            <img src="${p.cover}" alt="${esc(p.coverAlt)}" class="w-full h-full object-cover">
+          </div>
+        </div>
+      </section>
+
+      ${overview}
+      ${gallery}
+
+      <section id="next-project" class="scroll-mt-20 border-b border-outline">
+        <div class="max-w-7xl mx-auto px-gutter-lg md:px-gutter-xl py-section-sm md:py-section-lg flex flex-col gap-gutter-xl">
+          <span data-fade class="text-label-sm text-muted uppercase">NEXT PROJECT</span>
+
+          <a href="case-study.html?p=${next.slug}" class="group grid grid-cols-12 gap-gutter-xl items-center">
+            <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-sm order-2 lg:order-1">
+              <div class="flex flex-wrap items-center gap-x-gutter-md">
+                <span class="text-label-sm text-muted uppercase">${esc(next.category)}</span>
+                <span class="text-label-sm text-muted tabular-nums">${esc(next.year)}</span>
+              </div>
+              <div class="flex items-center gap-gutter-md">
+                <h2 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface group-hover:text-accent-hover transition-colors duration-state-change">${esc(next.title)}</h2>
+                <span class="text-on-surface-variant group-hover:text-accent-hover group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-state-change" aria-hidden="true">
+                  <span class="material-symbols-outlined text-headline-md">arrow_outward</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-variant max-w-prose">${esc(next.summary)}</p>
+            </div>
+            <div data-clip class="col-span-12 lg:col-span-5 order-1 lg:order-2 overflow-hidden bg-surface-container aspect-[4/3]">
+              <img src="${next.thumb}" alt="${esc(next.title)} preview" loading="lazy" class="w-full h-full object-cover transition-transform duration-image-zoom ease-image-zoom group-hover:scale-105">
+            </div>
+          </a>
+        </div>
+      </section>`;
+
+    init();
+  </script>
+</body>
+</html>
